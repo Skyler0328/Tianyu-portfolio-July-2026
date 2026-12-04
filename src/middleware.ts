@@ -1,10 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
+const ALIASES = new Set([
+  '/cambly',
+  '/Cambly',
+  '/b2c-saas',
+  '/B2C SaaS',
+  '/b2c saas',
+]);
+
 export function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === '/cambly') {
+  const { pathname } = request.nextUrl;
+  const decoded = decodeURIComponent(pathname);
+
+  if (ALIASES.has(pathname) || ALIASES.has(decoded)) {
     const url = request.nextUrl.clone();
-    url.pathname = '/Cambly';
+    url.pathname = '/B2C-SaaS';
     return NextResponse.redirect(url);
   }
 
@@ -12,5 +23,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/cambly'],
+  matcher: ['/cambly', '/Cambly', '/b2c-saas', '/B2C SaaS', '/b2c saas'],
 };

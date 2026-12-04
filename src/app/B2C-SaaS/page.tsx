@@ -66,7 +66,7 @@ const projectCards: ProjectCard[] = [
   },
 ];
 
-export default function CamblyHomePage() {
+export default function B2CSaaSHomePage() {
   return (
     <HomePageView featuredCase={featuredCase} projectCards={projectCards} />
   );
