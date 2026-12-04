@@ -1,0 +1,20 @@
+{
+  "redirects": [
+    {
+      "source": "/Cambly",
+      "destination": "/B2C-SaaS",
+      "permanent": false
+    },
+    {
+      "source": "/cambly",
+      "destination": "/B2C-SaaS",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/B2C-SaaS",
+      "destination": "/b2c-saas"
+    }
+  ]
+}
