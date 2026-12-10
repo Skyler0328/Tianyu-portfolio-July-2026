@@ -419,7 +419,7 @@ export default function HomePageView({
             </a>
             <a
               href="/resume.pdf"
-              download="Tianyu_Product Design.pdf"
+              download="Tianyu_general UX designer.pdf"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D8D8] px-3 py-1.5 font-medium text-[#111] transition-colors hover:border-[#111] hover:bg-white"
             >
               <IconDownload className="h-4 w-4" stroke={1.8} aria-hidden />
@@ -527,7 +527,7 @@ export default function HomePageView({
             <EmailContactButton />
             <a
               href="/resume.pdf"
-              download="Tianyu_Product Design.pdf"
+              download="Tianyu_general UX designer.pdf"
               className="inline-flex items-center gap-2 text-sm font-medium leading-none text-[#111] transition-opacity hover:opacity-60"
             >
               <IconDownloadFilled className="h-5 w-5 shrink-0" aria-hidden />
