@@ -5,6 +5,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { motion } from 'framer-motion';
 import { IconArrowLeft, IconArrowRight } from '@tabler/icons-react';
 
+import { CapabilityTags } from '@/components/CapabilityTags';
 import { MediaImage } from '@/components/ui/media-image';
 import { ProjectItemMetrics } from '@/components/work/ProjectItemMetrics';
 import type {
@@ -103,6 +104,17 @@ function MetadataRow({ label, value }: { label: string; value: string }) {
       <dt className={labelText}>{label}</dt>
       <dd className="min-w-0 whitespace-pre-line break-words text-sm leading-relaxed text-[#333] md:text-base">
         {value}
+      </dd>
+    </div>
+  );
+}
+
+function CapabilityTagsRow({ capabilities }: { capabilities: string[] }) {
+  return (
+    <div className="grid min-w-0 grid-cols-1 gap-2 sm:col-span-2 sm:grid-cols-[minmax(0,7rem)_1fr] sm:items-center sm:gap-6">
+      <dt className={labelText}>Capabilities</dt>
+      <dd className="min-w-0">
+        <CapabilityTags capabilities={capabilities} />
       </dd>
     </div>
   );
@@ -1265,6 +1277,9 @@ export function WorkProjectView({ project }: { project: ProjectData }) {
             <MetadataRow label="Team" value={project.metadata.team} />
             <MetadataRow label="Timeline" value={project.metadata.duration} />
             <MetadataRow label="Scope" value={project.metadata.impact} />
+            {project.metadata.capabilities?.length ? (
+              <CapabilityTagsRow capabilities={project.metadata.capabilities} />
+            ) : null}
           </dl>
         </motion.div>
       </div>

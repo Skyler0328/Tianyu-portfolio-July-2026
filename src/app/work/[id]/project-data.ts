@@ -1,9 +1,12 @@
+import { PROJECT_CAPABILITIES } from '@/components/CapabilityTags';
+
 /** Mock project detail model: one record per `/work/[id]`. */
 export type ProjectMetadata = {
   role: string;
   team: string;
   duration: string;
   impact: string;
+  capabilities?: string[];
 };
 
 export type ProjectTextBlock = {
@@ -298,6 +301,7 @@ export const MOCK_PROJECTS: Record<string, ProjectData> = {
       duration: 'May 2025 – July 31, 2026',
       impact:
         '· Defined cross-platform design strategy for Copilot experiences across Eclipse and IntelliJ\n· Owned UX design for GitHub Copilot in Eclipse\n· Contributed to IntelliJ experiences alongside fellow designers\n· Designed agent-driven workflows, context management, and failure recovery experiences\n· Partnered with engineers through implementation and launch.',
+      capabilities: PROJECT_CAPABILITIES['github-copilot'],
     },
     content: [
       {
@@ -810,6 +814,7 @@ export const MOCK_PROJECTS: Record<string, ProjectData> = {
       duration: '2023 – 2024',
       impact:
         '· Led iterative user research and post-launch usability testing\n· Diagnosed low retention (15%) and payment completion (0.5%)\n· Redesigned onboarding, navigation, membership, and payment flows\n· Anchored a design system later extended to on-prem and federated products',
+      capabilities: PROJECT_CAPABILITIES['raymics-cloud'],
     },
     content: [
       {
@@ -1112,6 +1117,7 @@ export const MOCK_PROJECTS: Record<string, ProjectData> = {
       duration: '2024',
       impact:
         '· Smooth interaction and design concepts supported million-level hospital contracts\n· Batch operations improved efficiency and reduced errors\n· Reused SaaS components to shorten development',
+      capabilities: PROJECT_CAPABILITIES['raymics-enterprise'],
     },
     content: [
       {
@@ -1382,6 +1388,7 @@ export const MOCK_PROJECTS: Record<string, ProjectData> = {
       duration: 'Oct 2021 – 2023',
       impact:
         '· Researched real demand: high MOQ and price blocked willingness to pay\n· Defined core flows: DIY label, referral community, cart, and order edit\n· Designed lo-fi through hi-fi, motion demos, and expandable packaging types',
+      capabilities: PROJECT_CAPABILITIES['rou-water'],
     },
     content: [
       {
@@ -1534,6 +1541,7 @@ export const MOCK_PROJECTS: Record<string, ProjectData> = {
       duration: '2022',
       impact:
         '· Designed logo and dual IP characters from dish/bottle metaphors\n· Defined orange–green–peach palette tied to Thai / Florida tropical cues\n· Shipped applications on packaging, neon, menus, and store environment',
+      capabilities: PROJECT_CAPABILITIES['daily-more'],
     },
     content: [
       {

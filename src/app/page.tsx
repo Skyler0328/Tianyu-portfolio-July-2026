@@ -4,6 +4,7 @@ import HomePageView, {
   type FeaturedCase,
   type ProjectCard,
 } from '@/components/HomePageView';
+import { PROJECT_CAPABILITIES } from '@/components/CapabilityTags';
 
 const featuredCase: FeaturedCase = {
   id: 'github-copilot',
@@ -14,6 +15,7 @@ const featuredCase: FeaturedCase = {
   description:
     'Designed GitHub Copilot across Eclipse and IntelliJ, improving how developers collaborate with AI through intuitive interaction patterns, transparent feedback, and resilient workflows.',
   href: '/work/github-copilot',
+  capabilities: PROJECT_CAPABILITIES['github-copilot'],
   hero: {
     src: '/work/copilot-home-hero.png?v=3',
     alt: 'GitHub Copilot for IDEs case study hero',
@@ -31,6 +33,7 @@ const projectCards: ProjectCard[] = [
     description:
       'Research-led redesign for activation and conversion in a radiomics SaaS.',
     href: '/work/raymics-cloud',
+    capabilities: PROJECT_CAPABILITIES['raymics-cloud'],
     image: '/work/raymics-cloud-cover.png',
   },
   {
@@ -41,6 +44,7 @@ const projectCards: ProjectCard[] = [
     description:
       'Extending the SaaS design system to hospital deployment and multi-institution AI.',
     href: '/work/raymics-enterprise',
+    capabilities: PROJECT_CAPABILITIES['raymics-enterprise'],
     image: '/work/raymics-enterprise-cover.png?v=2',
   },
   {
@@ -51,6 +55,7 @@ const projectCards: ProjectCard[] = [
     description:
       'Market-driven UX for custom bottled water — lower MOQ, DIY labels, and referral growth.',
     href: '/work/rou-water',
+    capabilities: PROJECT_CAPABILITIES['rou-water'],
     image: '/work/rou-water-cover.jpg?v=2',
     videoUrl: 'https://vimeo.com/805996585',
   },
@@ -62,12 +67,25 @@ const projectCards: ProjectCard[] = [
     description:
       'Vintage cartoon logo and visual system for a Thai street food & milk tea restaurant.',
     href: '/work/daily-more',
+    capabilities: PROJECT_CAPABILITIES['daily-more'],
     image: '/work/daily-more-cover.png',
   },
 ];
 
+const intro = [
+  "I'm a Product Designer with 4+ years of experience designing complex digital products across enterprise software, AI-powered tools, and professional SaaS.",
+  'I focus on turning complex systems, technical requirements, and user needs into clear workflows and intuitive experiences — from early problem exploration to product delivery.',
+  'My broader background in spatial and visual design also informs how I approach structure, usability, and visual communication.',
+];
+
 export default function HomePage() {
   return (
-    <HomePageView featuredCase={featuredCase} projectCards={projectCards} />
+    <HomePageView
+      featuredCase={featuredCase}
+      projectCards={projectCards}
+      intro={intro}
+      showCapabilities
+      workSectionTitle="Selected Works"
+    />
   );
 }

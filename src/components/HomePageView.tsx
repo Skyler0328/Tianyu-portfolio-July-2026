@@ -15,9 +15,15 @@ import {
 import { MediaImage } from '@/components/ui/media-image';
 import TeamShowcase from '@/components/ui/team-showcase';
 import { PortraitHero } from '@/components/PortraitHero';
+import { DesignCapabilities } from '@/components/DesignCapabilities';
+import { CapabilityTags } from '@/components/CapabilityTags';
 import { useEffect, useRef, useState } from 'react';
 
 const CONTACT_EMAIL = 'wutianyu156@gmail.com';
+
+const DEFAULT_INTRO = [
+  "I'm a Product Designer with 4+ years of experience designing AI-powered products, SaaS platforms, and complex digital workflows. I bring 8 years of design experience across digital, spatial, and visual disciplines, with a focus on human–AI interaction and turning complex technology into clear, trustworthy experiences.",
+];
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
@@ -39,6 +45,7 @@ export type FeaturedCase = {
   description: string;
   href: string;
   hero: { src: string; alt: string; width: number; height: number };
+  capabilities?: string[];
 };
 
 export type ProjectCard = {
@@ -50,32 +57,59 @@ export type ProjectCard = {
   href: string;
   image: string;
   videoUrl?: string;
+  capabilities?: string[];
 };
 
-function FeaturedWorkCard({ project }: { project: FeaturedCase }) {
+function FeaturedWorkCard({
+  project,
+  sectionTitle,
+}: {
+  project: FeaturedCase;
+  sectionTitle?: string;
+}) {
   return (
     <Link
       href={project.href}
       className="group block py-14 transition-colors hover:bg-[#F7F7F7]/60 md:py-20"
     >
       <div className="mx-auto w-full max-w-[1180px] px-4 sm:px-6 md:px-8 lg:px-10">
-        <div className="mb-8 flex flex-col gap-2 md:mb-10">
-          <p className="text-2xl font-medium tracking-[-0.02em] text-[#111] md:text-3xl">
-            {project.company}
-          </p>
-          <p className="text-lg text-[#555] md:text-xl">{project.role}</p>
-          <p className="font-mono text-sm tracking-[0.08em] text-[#888]">
-            {project.period}
-          </p>
-        </div>
+        {sectionTitle ? (
+          <div className="mb-8 md:mb-10">
+            <h2 className="mb-6 text-2xl font-semibold tracking-[-0.03em] text-[#111] md:mb-8 md:text-3xl">
+              {sectionTitle}
+            </h2>
+            <p className="text-base text-[#555] md:text-lg">
+              <span className="font-medium text-[#111]">{project.company}</span>
+              <span className="text-[#888]"> · </span>
+              {project.role}
+            </p>
+            <p className="mt-1 font-mono text-xs tracking-[0.08em] text-[#888]">
+              {project.period}
+            </p>
+          </div>
+        ) : (
+          <div className="mb-8 flex flex-col gap-2 md:mb-10">
+            <p className="text-2xl font-medium tracking-[-0.02em] text-[#111] md:text-3xl">
+              {project.company}
+            </p>
+            <p className="text-lg text-[#555] md:text-xl">{project.role}</p>
+            <p className="font-mono text-sm tracking-[0.08em] text-[#888]">
+              {project.period}
+            </p>
+          </div>
+        )}
 
         <h3 className="mb-6 max-w-4xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#111] md:text-5xl lg:text-[3.25rem]">
           {project.headline}
         </h3>
 
-        <p className="mb-10 max-w-3xl text-base leading-relaxed text-[#555] md:text-lg">
-          {project.description}
-        </p>
+        {project.capabilities ? (
+          <CapabilityTags capabilities={project.capabilities} className="mb-10" />
+        ) : (
+          <p className="mb-10 max-w-3xl text-base leading-relaxed text-[#555] md:text-lg">
+            {project.description}
+          </p>
+        )}
 
         <div className="mb-10 overflow-hidden rounded-2xl border border-[#E8E8E8] bg-white shadow-[0_12px_40px_-28px_rgba(0,0,0,0.35)]">
           <MediaImage
@@ -206,12 +240,26 @@ function CompactProjectCard({ project }: { project: ProjectCard }) {
           <h4 className="mb-3 text-xl font-semibold tracking-[-0.02em] text-[#111]">
             {project.title}
           </h4>
-          <p className="flex-1 text-sm leading-relaxed text-[#555]">
-            {project.description}
-          </p>
+          {project.capabilities ? (
+            <CapabilityTags
+              capabilities={project.capabilities}
+              size="sm"
+              className="flex-1 content-start pb-2"
+            />
+          ) : (
+            <p className="flex-1 text-sm leading-relaxed text-[#555]">
+              {project.description}
+            </p>
+          )}
         </div>
       </Link>
-      <div className="flex flex-col gap-2 px-5 pb-5 md:px-6 md:pb-6">
+      <div
+        className={`flex px-5 pb-5 md:px-6 md:pb-6 ${
+          project.capabilities
+            ? 'flex-row flex-wrap items-center gap-x-6 gap-y-2'
+            : 'flex-col gap-2'
+        }`}
+      >
         <Link
           href={project.href}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#111] transition-colors hover:text-[#0D7C6F]"
@@ -337,9 +385,15 @@ function EmailContactButton() {
 export default function HomePageView({
   featuredCase,
   projectCards,
+  intro = DEFAULT_INTRO,
+  showCapabilities = false,
+  workSectionTitle,
 }: {
   featuredCase: FeaturedCase;
   projectCards: ProjectCard[];
+  intro?: string[];
+  showCapabilities?: boolean;
+  workSectionTitle?: string;
 }) {
   return (
     <motion.main
@@ -385,14 +439,9 @@ export default function HomePageView({
               Hi, I&apos;m Tianyu.
             </h1>
             <div className="mt-8 max-w-3xl space-y-6 text-lg leading-relaxed text-[#555] md:text-xl md:leading-relaxed">
-              <p>
-                I&apos;m a Product Designer with 4+ years of experience designing
-                AI-powered products, SaaS platforms, and complex digital
-                workflows. I bring 8 years of design experience across digital,
-                spatial, and visual disciplines, with a focus on human–AI
-                interaction and turning complex technology into clear,
-                trustworthy experiences.
-              </p>
+              {intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
 
@@ -404,8 +453,18 @@ export default function HomePageView({
         <RoleMarquees />
       </motion.div>
 
+      {showCapabilities ? (
+        <motion.section
+          id="capabilities"
+          variants={pageItem}
+          className="border-b border-[#E8E8E8] py-12 md:py-16"
+        >
+          <DesignCapabilities />
+        </motion.section>
+      ) : null}
+
       <motion.section id="work" variants={pageItem}>
-        <FeaturedWorkCard project={featuredCase} />
+        <FeaturedWorkCard project={featuredCase} sectionTitle={workSectionTitle} />
 
         <div className="border-t border-[#E8E8E8] py-14 md:py-20">
           <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-8 lg:px-10">
