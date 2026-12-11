@@ -143,6 +143,20 @@ function ProjectImage({
   block: ProjectImageBlock;
   priority?: boolean;
 }) {
+  if (block.layout === 'bare') {
+    return (
+      <MediaImage
+        src={block.src}
+        alt={block.alt}
+        width={block.width ?? 1600}
+        height={block.height ?? 900}
+        className="h-auto w-full"
+        sizes="(max-width: 768px) 100vw, 1180px"
+        priority={priority}
+      />
+    );
+  }
+
   return (
     <ImageCard className={block.layout === 'centered' ? 'mx-auto max-w-3xl' : ''}>
       <div className="overflow-hidden bg-[#F3F3F3]">
@@ -1248,16 +1262,22 @@ export function WorkProjectView({ project }: { project: ProjectData }) {
         </div>
       </header>
 
-      <div className={`${pageRail} border-b border-[#E8E8E8] py-14 md:py-20`}>
+      <div
+        className={`${pageRail} ${
+          project.plain ? 'pb-4 pt-12 md:pb-6 md:pt-16' : 'border-b border-[#E8E8E8] py-14 md:py-20'
+        }`}
+      >
         <motion.div
           initial={sectionMotion.initial}
           animate={{ opacity: 1, y: 0 }}
           transition={sectionMotion.transition}
           className="min-w-0"
         >
-          <p className="mb-3 font-mono text-sm tracking-[0.08em] text-[#888]">
-            {project.metadata.duration}
-          </p>
+          {project.plain ? null : (
+            <p className="mb-3 font-mono text-sm tracking-[0.08em] text-[#888]">
+              {project.metadata.duration}
+            </p>
+          )}
           <h1 className="max-w-4xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#111] md:text-5xl lg:text-[3.25rem]">
             {project.title}
           </h1>
@@ -1267,11 +1287,18 @@ export function WorkProjectView({ project }: { project: ProjectData }) {
             </p>
           ) : null}
           {project.description ? (
-            <p className="mt-1 text-lg leading-relaxed text-[#555] md:text-xl md:whitespace-nowrap">
+            <p
+              className={
+                project.plain
+                  ? 'mt-6 max-w-3xl text-base leading-relaxed text-[#555] md:text-lg'
+                  : 'mt-1 text-lg leading-relaxed text-[#555] md:text-xl md:whitespace-nowrap'
+              }
+            >
               {project.description}
             </p>
           ) : null}
 
+          {project.plain ? null : (
           <dl className="mt-10 grid gap-5 border-t border-[#E8E8E8] pt-10 sm:grid-cols-2">
             <MetadataRow label="Role" value={project.metadata.role} />
             <MetadataRow label="Team" value={project.metadata.team} />
@@ -1281,10 +1308,17 @@ export function WorkProjectView({ project }: { project: ProjectData }) {
               <CapabilityTagsRow capabilities={project.metadata.capabilities} />
             ) : null}
           </dl>
+          )}
         </motion.div>
       </div>
 
-      <div className="flex flex-col gap-16 pb-20 md:gap-20 md:pb-28">
+      <div
+        className={
+          project.plain
+            ? 'flex flex-col gap-4 pb-20 md:gap-6 md:pb-28'
+            : 'flex flex-col gap-16 pb-20 md:gap-20 md:pb-28'
+        }
+      >
         {project.videoUrl ? (
           <motion.section
             initial={sectionMotion.initial}

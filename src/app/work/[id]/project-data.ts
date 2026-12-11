@@ -19,7 +19,7 @@ export type ProjectImageBlock = {
   src: string;
   alt: string;
   /** `full` = viewport-wide strip; `centered` = max 800px column. */
-  layout: 'full' | 'centered';
+  layout: 'full' | 'centered' | 'bare';
   width?: number;
   height?: number;
 };
@@ -285,6 +285,8 @@ export type ProjectData = {
   videoLabel?: string;
   metadata: ProjectMetadata;
   content: ProjectContentItem[];
+  /** Title, intro, and images only — no role / team / timeline block. */
+  plain?: boolean;
 };
 
 export const MOCK_PROJECTS: Record<string, ProjectData> = {
@@ -1673,6 +1675,69 @@ export const MOCK_PROJECTS: Record<string, ProjectData> = {
             ],
           },
         ],
+      },
+    ],
+  },
+  'selected-3d-works': {
+    id: 'selected-3d-works',
+    title: 'Selected 3D Works',
+    description:
+      'These are works from when I was a landscape designer, built with 3D software. I took part in large-scale urban design projects, and also smaller pieces such as landscape sculpture and furniture. That work taught me to use 3D models to analyze space and to build a narrative around it.',
+    plain: true,
+    metadata: {
+      role: '',
+      team: '',
+      duration: '',
+      impact: '',
+    },
+    content: [
+      {
+        type: 'image',
+        src: '/work/landscape-01.jpg',
+        alt: 'Pavilion design for Chuzhou Wetland Park, with a flowering trellis structure',
+        layout: 'bare',
+        width: 1910,
+        height: 1000,
+      },
+      {
+        type: 'image',
+        src: '/work/landscape-02.jpg',
+        alt: '3D view of the flowering trellis over a park path',
+        layout: 'bare',
+        width: 1920,
+        height: 1080,
+      },
+      {
+        type: 'image',
+        src: '/work/landscape-03.jpg',
+        alt: 'Urban street design board, Going Beyond the Boundary',
+        layout: 'bare',
+        width: 1652,
+        height: 1153,
+      },
+      {
+        type: 'image',
+        src: '/work/landscape-04.jpg',
+        alt: 'Street sections and 3D views for Culture Walk and Art Crosswalk',
+        layout: 'bare',
+        width: 1699,
+        height: 1132,
+      },
+      {
+        type: 'image',
+        src: '/work/landscape-05.jpg',
+        alt: 'Physical site model of a terrain and building study',
+        layout: 'bare',
+        width: 2000,
+        height: 1500,
+      },
+      {
+        type: 'image',
+        src: '/work/landscape-06.jpg',
+        alt: 'Section drawing of a small landscape structure against a city skyline',
+        layout: 'bare',
+        width: 2400,
+        height: 1649,
       },
     ],
   },

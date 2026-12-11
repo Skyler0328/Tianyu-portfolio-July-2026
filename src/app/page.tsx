@@ -70,6 +70,16 @@ const projectCards: ProjectCard[] = [
     capabilities: PROJECT_CAPABILITIES['daily-more'],
     image: '/work/daily-more-cover.png',
   },
+  {
+    id: 'selected-3d-works',
+    title: 'Selected 3D Works',
+    category: 'Landscape · 3D',
+    year: '',
+    description:
+      '3D models for urban design, landscape sculpture, and furniture.',
+    href: '/work/selected-3d-works',
+    image: '/work/landscape-cover.jpg',
+  },
 ];
 
 const intro = [

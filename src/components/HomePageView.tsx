@@ -235,7 +235,8 @@ function CompactProjectCard({ project }: { project: ProjectCard }) {
         </div>
         <div className="flex flex-1 flex-col p-5 pb-3 md:p-6 md:pb-3">
           <p className="mb-2 font-mono text-xs uppercase tracking-[0.12em] text-[#888]">
-            {project.category} · {project.year}
+            {project.category}
+            {project.year ? ` · ${project.year}` : ''}
           </p>
           <h4 className="mb-3 text-xl font-semibold tracking-[-0.02em] text-[#111]">
             {project.title}
@@ -246,11 +247,11 @@ function CompactProjectCard({ project }: { project: ProjectCard }) {
               size="sm"
               className="flex-1 content-start pb-2"
             />
-          ) : (
+          ) : project.description ? (
             <p className="flex-1 text-sm leading-relaxed text-[#555]">
               {project.description}
             </p>
-          )}
+          ) : null}
         </div>
       </Link>
       <div
